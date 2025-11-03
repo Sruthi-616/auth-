@@ -1,0 +1,95 @@
+<div class="container mt-5" style="max-width: 400px;">
+    <div class="card shadow p-4">
+      <h3 class="text-center mb-3">Register</h3>
+  
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <!-- Username -->
+        <div class="mb-3">
+          <input
+            type="text"
+            formControlName="username"
+            class="form-control"
+            placeholder="Enter Username"
+            [class.is-invalid]="f['username'].invalid && (f['username'].touched || submitted)"
+          />
+          <div class="invalid-feedback" *ngIf="f['username'].errors?.['required']">
+            Username is required
+          </div>
+        </div>
+  
+        <!-- Password -->
+        <div class="mb-3 position-relative">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            class="form-control"
+            placeholder="Enter Password"
+            [class.is-invalid]="f['password'].invalid && (f['password'].touched || submitted)"
+          />
+          <i
+            class="fa"
+            [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"
+            style="
+              position: absolute;
+              right: 12px;
+              top: 50%;
+              transform: translateY(-50%);
+              cursor: pointer;
+              color: #6c757d;
+            "
+            (click)="togglePassword('password')"
+          ></i>
+          <div class="invalid-feedback" *ngIf="f['password'].errors?.['required']">
+            Password is required
+          </div>
+        </div>
+  
+        <!-- Confirm Password -->
+        <div class="mb-3 position-relative">
+          <input
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            formControlName="confirmPassword"
+            class="form-control"
+            placeholder="Confirm Password"
+            [class.is-invalid]="f['confirmPassword'].invalid && (f['confirmPassword'].touched || submitted)"
+          />
+          <i
+            class="fa"
+            [ngClass]="showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'"
+            style="
+              position: absolute;
+              right: 12px;
+              top: 50%;
+              transform: translateY(-50%);
+              cursor: pointer;
+              color: #6c757d;
+            "
+            (click)="togglePassword('confirm')"
+          ></i>
+          <div class="invalid-feedback" *ngIf="f['confirmPassword'].errors?.['required']">
+            Confirm Password is required
+          </div>
+        </div>
+  
+        <!-- Error / Success Messages -->
+        <div *ngIf="errorMsg" class="alert alert-danger text-center">{{ errorMsg }}</div>
+        <div *ngIf="successMsg" class="alert alert-success text-center">{{ successMsg }}</div>
+  
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="btn  w-100"
+          [disabled]="registerForm.invalid"
+        >
+          Register
+        </button>
+  
+        <div class="text-center mt-3">
+          <a routerLink="/login" class="text-decoration-none">
+            Already have an account? Login
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+  
